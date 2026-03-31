@@ -1,0 +1,24 @@
+{
+  "name": "student-dashboard-system",
+  "version": "1.0.0",
+  "description": "A modern, responsive student dashboard with beautiful UI and animations",
+  "main": "index.html",
+  "scripts": {
+    "start": "node server.js",
+    "serve": "python server.py",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "dashboard",
+    "student",
+    "education",
+    "ui",
+    "responsive"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=12.0.0"
+  }
+}
+

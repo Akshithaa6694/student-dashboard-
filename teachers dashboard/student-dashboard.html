@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - EduPortal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="student-dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>EduPortal</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active">
+                        <a href="#dashboard">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#attendance">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>Attendance</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#results">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Results</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#notes">
+                            <i class="fas fa-book"></i>
+                            <span>Notes</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#assignments">
+                            <i class="fas fa-tasks"></i>
+                            <span>Assignments</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#schedule">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Schedule</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">5</span>
+                    </button>
+                    <div class="user-profile">
+                        <div class="profile-img" id="userAvatar">U</div>
+                        <div class="profile-info">
+                            <span class="profile-name" id="userName">Loading...</span>
+                            <span class="profile-role">Student</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="content-area">
+                <!-- Welcome Section -->
+                <section class="welcome-section">
+                    <div class="welcome-content">
+                        <h1 id="welcomeMessage">Welcome back! 👋</h1>
+                        <p id="rollNumberDisplay">Roll Number: <span id="rollNumber">-</span> | <span id="userNameDisplay">Student</span></p>
+                    </div>
+                </section>
+
+                <!-- Quick Stats -->
+                <section class="stats-section">
+                    <div class="stat-card stat-card-blue">
+                        <div class="stat-icon"><i class="fas fa-percentage"></i></div>
+                        <div class="stat-content">
+                            <h3>Overall Attendance</h3>
+                            <p class="stat-number" id="overallAttendance">85%</p>
+                            <span class="stat-change">All Semesters</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-green">
+                        <div class="stat-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <div class="stat-content">
+                            <h3>Overall CGPA</h3>
+                            <p class="stat-number" id="cgpa">8.5</p>
+                            <span class="stat-change">All Semesters</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-purple">
+                        <div class="stat-icon"><i class="fas fa-book"></i></div>
+                        <div class="stat-content">
+                            <h3>Active Subjects</h3>
+                            <p class="stat-number" id="activeSubjects">4</p>
+                            <span class="stat-change">This Semester</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-orange">
+                        <div class="stat-icon"><i class="fas fa-tasks"></i></div>
+                        <div class="stat-content">
+                            <h3>Pending Assignments</h3>
+                            <p class="stat-number" id="pendingAssignments">3</p>
+                            <span class="stat-change">Due Soon</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Main Content Tabs -->
+                <section class="main-tabs">
+                    <div class="tab-buttons">
+                        <button class="tab-btn active" data-tab="attendance">
+                            <i class="fas fa-calendar-check"></i> Attendance
+                        </button>
+                        <button class="tab-btn" data-tab="results">
+                            <i class="fas fa-chart-line"></i> Results & CGPA
+                        </button>
+                        <button class="tab-btn" data-tab="notes">
+                            <i class="fas fa-book"></i> Notes
+                        </button>
+                        <button class="tab-btn" data-tab="assignments">
+                            <i class="fas fa-tasks"></i> Assignments
+                        </button>
+                        <button class="tab-btn" data-tab="subjects">
+                            <i class="fas fa-book-open"></i> Subjects
+                        </button>
+                    </div>
+
+                    <!-- Attendance Tab -->
+                    <div class="tab-content active" id="attendanceTab">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Attendance Overview</h2>
+                                <select id="attendanceSemester" class="semester-select">
+                                    <option value="1">Semester 1</option>
+                                    <option value="2">Semester 2</option>
+                                    <option value="3">Semester 3</option>
+                                    <option value="4">Semester 4</option>
+                                    <option value="5">Semester 5</option>
+                                    <option value="6">Semester 6</option>
+                                    <option value="7">Semester 7</option>
+                                    <option value="8">Semester 8</option>
+                                </select>
+                            </div>
+                            <div class="attendance-content">
+                                <div class="attendance-summary">
+                                    <div class="summary-card">
+                                        <h3>Overall Attendance</h3>
+                                        <div class="attendance-percentage">
+                                            <span class="percentage-value" id="semAttendance">85%</span>
+                                        </div>
+                                        <div class="attendance-stats">
+                                            <div class="stat-item">
+                                                <span class="stat-label">Present</span>
+                                                <span class="stat-value" id="presentDays">85</span>
+                                            </div>
+                                            <div class="stat-item">
+                                                <span class="stat-label">Absent</span>
+                                                <span class="stat-value" id="absentDays">15</span>
+                                            </div>
+                                            <div class="stat-item">
+                                                <span class="stat-label">Total Days</span>
+                                                <span class="stat-value" id="totalDays">100</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="subject-attendance">
+                                    <h3>Subject-wise Attendance</h3>
+                                    <div class="subject-attendance-grid" id="subjectAttendanceGrid">
+                                        <!-- Will be populated by JavaScript -->
+                                    </div>
+                                </div>
+                                <div class="daily-attendance">
+                                    <h3>Day-to-Day Attendance</h3>
+                                    <div class="attendance-calendar" id="attendanceCalendar">
+                                        <!-- Will be populated by JavaScript -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results Tab -->
+                    <div class="tab-content" id="resultsTab">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Semester-wise Results & CGPA</h2>
+                                <select id="resultsSemester" class="semester-select">
+                                    <option value="1">Semester 1</option>
+                                    <option value="2">Semester 2</option>
+                                    <option value="3">Semester 3</option>
+                                    <option value="4">Semester 4</option>
+                                    <option value="5">Semester 5</option>
+                                    <option value="6">Semester 6</option>
+                                    <option value="7">Semester 7</option>
+                                    <option value="8">Semester 8</option>
+                                </select>
+                            </div>
+                            <div class="results-content">
+                                <div class="cgpa-overview">
+                                    <div class="cgpa-card">
+                                        <h3>Overall CGPA</h3>
+                                        <div class="cgpa-value" id="overallCGPA">8.5</div>
+                                        <div class="cgpa-grade">Grade: A</div>
+                                    </div>
+                                    <div class="semester-gpa">
+                                        <div class="gpa-card">
+                                            <h3>Semester GPA</h3>
+                                            <div class="gpa-value" id="semesterGPA">8.5</div>
+                                            <div class="gpa-grade">Grade: A</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="subject-results">
+                                    <h3>Subject-wise Results</h3>
+                                    <div class="results-table-container">
+                                        <table class="results-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Subject</th>
+                                                    <th>Internal</th>
+                                                    <th>External</th>
+                                                    <th>Total</th>
+                                                    <th>Grade</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="resultsTableBody">
+                                                <!-- Will be populated by JavaScript -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notes Tab -->
+                    <div class="tab-content" id="notesTab">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>My Notes</h2>
+                                <button class="btn-primary" id="uploadNoteBtn">
+                                    <i class="fas fa-upload"></i> Upload Note
+                                </button>
+                            </div>
+                            <div class="notes-content">
+                                <div class="notes-filter">
+                                    <select id="notesSubjectFilter" class="filter-select">
+                                        <option value="all">All Subjects</option>
+                                        <option value="Computer Networks">Computer Networks</option>
+                                        <option value="Information Retrieval System">Information Retrieval System</option>
+                                        <option value="Machine Learning">Machine Learning</option>
+                                        <option value="Web Development">Web Development</option>
+                                    </select>
+                                </div>
+                                <div class="notes-grid" id="notesGrid">
+                                    <!-- Will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Assignments Tab -->
+                    <div class="tab-content" id="assignmentsTab">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>My Assignments</h2>
+                            </div>
+                            <div class="assignments-content">
+                                <div class="assignments-filter">
+                                    <select id="assignmentsSubjectFilter" class="filter-select">
+                                        <option value="all">All Subjects</option>
+                                        <option value="Computer Networks">Computer Networks</option>
+                                        <option value="Information Retrieval System">Information Retrieval System</option>
+                                        <option value="Machine Learning">Machine Learning</option>
+                                        <option value="Web Development">Web Development</option>
+                                    </select>
+                                </div>
+                                <div class="assignments-list-container" id="assignmentsListContainer">
+                                    <!-- Will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Subjects Tab -->
+                    <div class="tab-content" id="subjectsTab">
+                        <div class="subjects-grid" id="subjectsGrid">
+                            <!-- Will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Upload Note Modal -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Upload Note</h2>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <form id="uploadNoteForm">
+                <div class="form-group">
+                    <label>Subject</label>
+                    <select id="noteSubject" required>
+                        <option value="">Select Subject</option>
+                        <option value="Computer Networks">Computer Networks</option>
+                        <option value="Information Retrieval System">Information Retrieval System</option>
+                        <option value="Machine Learning">Machine Learning</option>
+                        <option value="Web Development">Web Development</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Note Title</label>
+                    <input type="text" id="noteTitle" placeholder="Enter note title" required>
+                </div>
+                <div class="form-group">
+                    <label>Upload File</label>
+                    <input type="file" id="noteFile" accept=".pdf,.doc,.docx,.txt" required>
+                </div>
+                <div class="form-group">
+                    <label>Description (Optional)</label>
+                    <textarea id="noteDescription" rows="3" placeholder="Add description..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancelUpload">Cancel</button>
+                    <button type="submit" class="btn-primary">Upload</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="student-dashboard.js"></script>
+</body>
+</html>

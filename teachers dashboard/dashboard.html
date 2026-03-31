@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - EduPortal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>EduPortal</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active">
+                        <a href="#dashboard">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#courses">
+                            <i class="fas fa-book"></i>
+                            <span>My Courses</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#assignments">
+                            <i class="fas fa-tasks"></i>
+                            <span>Assignments</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#grades">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Grades</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#schedule">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Schedule</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#resources">
+                            <i class="fas fa-folder-open"></i>
+                            <span>Resources</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#messages">
+                            <i class="fas fa-envelope"></i>
+                            <span>Messages</span>
+                            <span class="badge">3</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#settings">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search courses, assignments...">
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">5</span>
+                    </button>
+                    <div class="user-profile">
+                        <div class="profile-img" id="userAvatar" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 1.2rem;">U</div>
+                        <div class="profile-info">
+                            <span class="profile-name" id="userName">Loading...</span>
+                            <span class="profile-role" id="userRole">User</span>
+                        </div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="content-area">
+                <!-- Welcome Section -->
+                <section class="welcome-section">
+                    <div class="welcome-content">
+                        <h1 id="welcomeMessage">Welcome back! 👋</h1>
+                        <p>Here's what's happening with your courses today.</p>
+                    </div>
+                    <div class="welcome-image">
+                        <div class="welcome-illustration">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Stats Cards -->
+                <section class="stats-section">
+                    <div class="stat-card stat-card-blue">
+                        <div class="stat-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Active Courses</h3>
+                            <p class="stat-number">8</p>
+                            <span class="stat-change positive">+2 this semester</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-green">
+                        <div class="stat-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Assignments</h3>
+                            <p class="stat-number">12</p>
+                            <span class="stat-change">5 pending</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-purple">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Average Grade</h3>
+                            <p class="stat-number">92%</p>
+                            <span class="stat-change positive">+3% this month</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-orange">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Study Hours</h3>
+                            <p class="stat-number">24h</p>
+                            <span class="stat-change">This week</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Main Grid -->
+                <section class="main-grid">
+                    <!-- My Courses Section -->
+                    <div class="card courses-card">
+                        <div class="card-header">
+                            <h2>My Courses</h2>
+                            <a href="#" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                        <div class="courses-grid">
+                            <div class="course-item">
+                                <div class="course-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                                    <div class="course-icon"><i class="fas fa-calculator"></i></div>
+                                    <span class="course-badge">Active</span>
+                                </div>
+                                <div class="course-content">
+                                    <h3>Advanced Mathematics</h3>
+                                    <p class="course-instructor">Prof. Sarah Johnson</p>
+                                    <div class="course-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 75%"></div>
+                                        </div>
+                                        <span>75% Complete</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="course-item">
+                                <div class="course-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                                    <div class="course-icon"><i class="fas fa-atom"></i></div>
+                                    <span class="course-badge">Active</span>
+                                </div>
+                                <div class="course-content">
+                                    <h3>Physics Fundamentals</h3>
+                                    <p class="course-instructor">Prof. Michael Chen</p>
+                                    <div class="course-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 60%"></div>
+                                        </div>
+                                        <span>60% Complete</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="course-item">
+                                <div class="course-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                                    <div class="course-icon"><i class="fas fa-laptop-code"></i></div>
+                                    <span class="course-badge">Active</span>
+                                </div>
+                                <div class="course-content">
+                                    <h3>Computer Science 101</h3>
+                                    <p class="course-instructor">Prof. Emily Davis</p>
+                                    <div class="course-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 85%"></div>
+                                        </div>
+                                        <span>85% Complete</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="course-item">
+                                <div class="course-image" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                                    <div class="course-icon"><i class="fas fa-book-reader"></i></div>
+                                    <span class="course-badge">Active</span>
+                                </div>
+                                <div class="course-content">
+                                    <h3>English Literature</h3>
+                                    <p class="course-instructor">Prof. Robert Wilson</p>
+                                    <div class="course-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 50%"></div>
+                                        </div>
+                                        <span>50% Complete</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Assignments -->
+                    <div class="card assignments-card">
+                        <div class="card-header">
+                            <h2>Recent Assignments</h2>
+                            <a href="#" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                        <div class="assignments-list">
+                            <div class="assignment-item">
+                                <div class="assignment-icon assignment-urgent">
+                                    <i class="fas fa-file-alt"></i>
+                                </div>
+                                <div class="assignment-content">
+                                    <h4>Math Problem Set #5</h4>
+                                    <p>Advanced Mathematics</p>
+                                    <span class="assignment-due">Due in 2 days</span>
+                                </div>
+                                <div class="assignment-action">
+                                    <button class="btn-primary">Submit</button>
+                                </div>
+                            </div>
+                            <div class="assignment-item">
+                                <div class="assignment-icon assignment-warning">
+                                    <i class="fas fa-code"></i>
+                                </div>
+                                <div class="assignment-content">
+                                    <h4>Programming Project</h4>
+                                    <p>Computer Science 101</p>
+                                    <span class="assignment-due">Due in 5 days</span>
+                                </div>
+                                <div class="assignment-action">
+                                    <button class="btn-primary">Submit</button>
+                                </div>
+                            </div>
+                            <div class="assignment-item">
+                                <div class="assignment-icon assignment-normal">
+                                    <i class="fas fa-book"></i>
+                                </div>
+                                <div class="assignment-content">
+                                    <h4>Literature Essay</h4>
+                                    <p>English Literature</p>
+                                    <span class="assignment-due">Due in 7 days</span>
+                                </div>
+                                <div class="assignment-action">
+                                    <button class="btn-primary">Submit</button>
+                                </div>
+                            </div>
+                            <div class="assignment-item">
+                                <div class="assignment-icon assignment-normal">
+                                    <i class="fas fa-flask"></i>
+                                </div>
+                                <div class="assignment-content">
+                                    <h4>Physics Lab Report</h4>
+                                    <p>Physics Fundamentals</p>
+                                    <span class="assignment-due">Due in 10 days</span>
+                                </div>
+                                <div class="assignment-action">
+                                    <button class="btn-primary">Submit</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Upcoming Classes -->
+                    <div class="card schedule-card">
+                        <div class="card-header">
+                            <h2>Today's Schedule</h2>
+                            <a href="#" class="view-all">View Calendar <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                        <div class="schedule-list">
+                            <div class="schedule-item">
+                                <div class="schedule-time">
+                                    <span class="time">09:00</span>
+                                    <span class="duration">90 min</span>
+                                </div>
+                                <div class="schedule-content">
+                                    <h4>Advanced Mathematics</h4>
+                                    <p>Room 201 - Prof. Sarah Johnson</p>
+                                </div>
+                            </div>
+                            <div class="schedule-item">
+                                <div class="schedule-time">
+                                    <span class="time">11:00</span>
+                                    <span class="duration">90 min</span>
+                                </div>
+                                <div class="schedule-content">
+                                    <h4>Physics Fundamentals</h4>
+                                    <p>Lab 305 - Prof. Michael Chen</p>
+                                </div>
+                            </div>
+                            <div class="schedule-item">
+                                <div class="schedule-time">
+                                    <span class="time">14:00</span>
+                                    <span class="duration">60 min</span>
+                                </div>
+                                <div class="schedule-content">
+                                    <h4>Computer Science 101</h4>
+                                    <p>Room 150 - Prof. Emily Davis</p>
+                                </div>
+                            </div>
+                            <div class="schedule-item">
+                                <div class="schedule-time">
+                                    <span class="time">16:00</span>
+                                    <span class="duration">90 min</span>
+                                </div>
+                                <div class="schedule-content">
+                                    <h4>English Literature</h4>
+                                    <p>Room 102 - Prof. Robert Wilson</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Progress Chart -->
+                    <div class="card progress-card">
+                        <div class="card-header">
+                            <h2>Performance Overview</h2>
+                            <select class="period-select">
+                                <option>This Month</option>
+                                <option>This Semester</option>
+                                <option>This Year</option>
+                            </select>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="performanceChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
